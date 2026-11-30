@@ -418,7 +418,7 @@ header.eh .eh-l button.on,header.eh .eh-l button.active,header.eh .eh-l button[a
 (function(){
 'use strict';
 /* ====== CONFIG ====== */
-var VERSION='v1.22';
+var VERSION='v1.23';
 // Paste your Apps Script Web App URL here after deploying Code.gs. Leave empty for preview mode.
 // Photos backend (separate Apps Script). Leave PHOTO_API empty to switch the photo feature off.
 var PHOTO_API='';
@@ -479,6 +479,9 @@ Object.assign(T.id,{pTitle:'Foto (opsional)',pHint:'Maksimal 3 foto per bagian. 
  pNoNet:'Foto memerlukan koneksi. Hapus foto untuk mengirim laporan sekarang, atau coba lagi saat ada sinyal.',pQueuedNote:'Laporan tersimpan dan akan terkirim saat ada sinyal. Foto belum terkirim. Tambahkan nanti dengan nomor seri.',
  addLater:'Tambah foto ke laporan yang ada',lmTitle:'Tambah foto ke laporan',lmSerial:'Nomor seri',lmFind:'Cari laporan',lmNone:'Nomor seri tidak ditemukan.',lmUpload:'Unggah foto',lmFull:'Laporan ini sudah memiliki 3 foto jenis ini.',zReset:'Atur ulang',pTooBig:'Foto tidak dapat dibaca.'});
 T.ms={"tagline": "Komitmen untuk saling menjaga", "title": "Laporan UA/UC", "sub": "Tindakan tidak selamat, keadaan tidak selamat, nyaris berlaku atau pemerhatian positif. Mengambil masa kira-kira seminit, perkara kecil pun penting.", "date": "Tarikh", "contractor": "Kontraktor", "name": "Nama anda", "location": "Lokasi", "type": "Apakah yang anda laporkan?", "desc": "Apakah yang anda lihat?", "rec": "Cadangan atau tindakan yang diambil", "optional": "(pilihan)", "risk": "Kategori kawalan risiko kritikal", "status": "Status", "send": "Hantar laporan", "sending": "Menghantar…", "pick": "Pilih…", "skip": "Tiada", "sublab": "Pemerhatian jenis apa?", "lsrQ": "Adakah Peraturan Menyelamatkan Nyawa terlibat?", "lsrWhich": "Peraturan yang mana?", "riskHint": "Diisi daripada Peraturan Menyelamatkan Nyawa. Tukar jika perlu.", "yes": "Ya", "no": "Tidak", "choose": "Pilih ini", "close": "Tutup", "more": "Maklumat lanjut", "other": "Lain-lain (taip di bawah)", "locOther": "Taip lokasi", "req": "Wajib diisi", "ok": "Laporan diterima. Terima kasih kerana mengambil berat tentang orang lain.", "queued": "Tiada sambungan. Laporan disimpan pada telefon ini dan akan dihantar secara automatik.", "fail": "Gagal dihantar. Semak sambungan anda dan cuba lagi.", "pending": "laporan menunggu untuk dihantar", "previewOk": "Pratonton sahaja: laporan TIDAK disimpan.", "loginTitle": "Log masuk admin", "loginSub": "Pengguna yang diberi kuasa sahaja.", "email": "E-mel", "pin": "Kod laluan", "login": "Log masuk", "cancel": "Batal", "bad": "Kod laluan tidak betul.", "locked": "Terlalu banyak percubaan. Cuba lagi dalam 2 minit.", "net": "Tidak dapat menyambung ke pelayan.", "adminTitle": "Trend admin", "logout": "Log keluar", "adminSoon": "Papan pemuka trend menyusul. Log masuk sudah berfungsi.", "impTitle": "Import data", "impDesc": "Muatkan eksport Excel UA/UC lama ke dalam helaian. Selamat diulang: data pendua dilangkau.", "preview": "Mod pratonton", "live": "Aktif", "signed": "Log masuk sebagai ", "ty_near": "Nyaris Berlaku", "ty_ua": "Tindakan Tidak Selamat", "ty_uc": "Keadaan Tidak Selamat", "ty_pos": "Positif", "ty_obs": "Pemerhatian (lama)", "ty_inc": "Insiden (lama)", "d30": "30 hari", "d90": "90 hari", "d365": "12 bulan", "dAll": "Semua", "dCon": "Kontraktor", "dAllCon": "Semua kontraktor", "dRefresh": "Muat semula", "dLoading": "Memuatkan data…", "dErr": "Data tidak dapat dimuatkan. Semak penempatan (deployment) dan cuba Muat semula.", "dExpired": "Sesi tamat. Sila log masuk semula.", "dNone": "Tidak dinyatakan", "dNoData": "Tiada data untuk pilihan ini.", "dTotal": "Laporan", "dOpen": "Buka", "dClosedPct": "Ditutup / ditangani", "dAssess": "Penilaian", "dMonthly": "Laporan sebulan", "dByCon": "Mengikut kontraktor", "dUAUC": "UA + UC", "dRisk": "Kategori risiko kritikal teratas (UA, UC, Nyaris Berlaku)", "dLoc": "Lokasi panas (UA, UC, Nyaris Berlaku)", "dLsr": "Peraturan Menyelamatkan Nyawa", "dLsrNote": "Jawapan LSR direkodkan untuk {n} daripada {t} laporan UA, UC dan Nyaris Berlaku. Laporan sebelum soalan LSR ditambah tiada jawapan LSR.", "dReview": "Semakan item terbuka", "dReviewSub": "Paling serius dahulu, kemudian paling lama. Tandakan item yang sudah dibaiki dan tutup bersama.", "dAllTypes": "Semua jenis", "dAllAges": "Semua umur", "dA30": "Lebih 30 hari", "dA90": "Lebih 90 hari", "dA180": "Lebih 180 hari", "dA365": "Lebih 1 tahun", "dSelShown": "Pilih {n} yang dipaparkan", "dSelPos": "Tutup semua {n} laporan Positif yang masih terbuka sekarang", "dClear": "Kosongkan pilihan", "dShowing": "Memaparkan {a} daripada {b} item terbuka.", "dDays": "hari terbuka", "dAction": "Tindakan", "dSelected": "{n} dipilih", "dCloseSel": "Tutup yang dipilih ({n})", "dConfirm": "Tandakan {n} item sebagai Ditutup? Ini mengemas kini Google Sheet.", "dMore": "Papar 40 lagi", "dSelOld": "Pilih semua {n} item terbuka yang lebih 6 bulan", "dNoteLbl": "Justifikasi yang disimpan pada setiap item yang ditutup", "dNeedNote": "Sila tulis justifikasi dahulu.", "dNoteOld": "Disemak oleh Pengurus HSSE dan dianggap sebagai pemerhatian. Tindakan telah selesai. Ditutup (item lebih 6 bulan).", "dNotePos": "Pemerhatian positif. Tiada tindakan diperlukan.", "dCmtTitle": "Komen penutupan (digunakan semasa menutup)", "dCmtFree": "Komen tambahan (pilihan)", "dCloseOne": "Tutup dengan komen", "dCloseThis": "Tutup item ini", "dReopenT": "Ditutup secara pukal dengan ayat terdahulu", "dReopenD": "{n} item ditutup dengan nota standard terdahulu. Buka semula, kemudian semak dan tutup satu demi satu dengan komen anda sendiri.", "dReopenB": "Buka semula {n} item ini", "dReopenC": "Buka semula {n} item? Item kembali kepada Buka dan nota penutupan dipadam.", "remember": "Kekalkan log masuk saya pada komputer ini", "keptOn": "kekal log masuk pada komputer ini", "dSaving": "Menyimpan…", "dClosedN": "{n} item ditutup.", "aOpen": "{n} laporan masih Terbuka ({p}% daripada pilihan ini). {o} daripadanya melebihi 6 bulan dan memerlukan keputusan: tutup, atau ambil tindakan.", "aCon": "Kebanyakan item terbuka ada pada {c} ({p}% daripada semua yang terbuka).", "aPos": "{n} item terbuka ialah laporan Positif. Tiada apa yang perlu dibaiki, jadi boleh ditutup bersama sekarang.", "aHi": "{n} item terbuka ialah Nyaris Berlaku, Tindakan Tidak Selamat atau Keadaan Tidak Selamat. Semak ini dahulu.", "aRatio": "Keadaan Tidak Selamat ({uc}) melebihi Tindakan Tidak Selamat ({ua}). Persekitaran dan peralatan memerlukan perhatian lebih daripada tingkah laku.", "aRisk": "Kategori risiko kritikal yang paling banyak dilaporkan: {r}.", "aTrend": "30 hari terakhir: {a} laporan, berbanding {b} dalam 30 hari sebelumnya.", "aLsr": "{n} laporan UA/UC/Nyaris Berlaku mempunyai jawapan LSR, dan {t} daripadanya melibatkan Peraturan Menyelamatkan Nyawa.", "aLsr0": "Belum ada jawapan LSR. Ia akan muncul apabila krew menghantar laporan dengan soalan LSR yang baharu.", "dCmtBlank": "— Pilih komen penutupan (pilihan) —", "dTrans": "Terjemah ke bahasa Inggeris", "dTransAll": "Terjemah yang dipaparkan ke bahasa Inggeris ({n})", "dTransBusy": "Menterjemah…", "dTransErr": "Gagal menterjemah. Cuba lagi.", "dFix": "Baiki ayat", "dFixBusy": "Membaiki…", "dFixErr": "Belum dapat dibaiki.", "pTitle": "Foto (pilihan)", "pHint": "Maksimum 3 foto bagi setiap bahagian. Ketik foto untuk membesarkan.", "pBefore": "Sebelum", "pAfter": "Selepas", "pTake": "Ambil foto", "pGal": "Dari galeri", "pAct": "Campur tangan dahulu. Hentikan kerja dan bercakap dengan orang itu sebelum melapor. Tiada foto diperlukan untuk tindakan tidak selamat.", "nmLab": "Adakah ia tindakan tidak selamat atau keadaan tidak selamat?", "nmAct": "Tindakan tidak selamat", "nmCond": "Keadaan tidak selamat", "serialIs": "Nombor siri", "serialTip": "Catat nombor ini. Anda boleh menambah foto kemudian dengan nombor ini.", "pUp": "Memuat naik foto", "pDone": "Foto dimuat naik", "pFail": "Sesetengah foto gagal dimuat naik.", "pRetry": "Cuba lagi foto", "pNoNet": "Foto memerlukan sambungan. Buang foto untuk menghantar laporan sekarang, atau cuba lagi apabila ada isyarat.", "pQueuedNote": "Laporan disimpan dan akan dihantar apabila ada isyarat. Foto belum dihantar. Tambah kemudian dengan nombor siri.", "addLater": "Tambah foto pada laporan sedia ada", "lmTitle": "Tambah foto pada laporan", "lmSerial": "Nombor siri", "lmFind": "Cari laporan", "lmNone": "Nombor siri tidak ditemui.", "lmUpload": "Muat naik foto", "lmFull": "Laporan ini sudah mempunyai 3 foto jenis ini.", "zReset": "Set semula", "pTooBig": "Foto itu tidak dapat dibaca.", "stT": "Laporan UA / UC / Positif", "stA": "Tindakan Tidak Selamat", "stC": "Keadaan Tidak Selamat", "stP": "Positif", "stNone": "Tiada laporan dalam bulan ini.", "stErr": "Gagal memuatkan angka.", "stLoad": "Memuatkan…", "stTot": "Jumlah"};
+Object.assign(T.en,{dPtd:'Project to date (all reports)',dPtdUAUC:'Project to date UA + UC',dUpdating:'Showing saved data, updating…'});
+Object.assign(T.id,{dPtd:'Sampai saat ini (semua laporan)',dPtdUAUC:'Sampai saat ini UA + UC',dUpdating:'Menampilkan data tersimpan, memperbarui…'});
+Object.assign(T.ms,{dPtd:'Setakat kini (semua laporan)',dPtdUAUC:'Setakat kini UA + UC',dUpdating:'Memaparkan data tersimpan, mengemas kini…'});
 var lang='en';
 try{var nl=String(navigator.language||'');lang=localStorage.getItem('uauc_lang')||(/^id/i.test(nl)?'id':(/^ms/i.test(nl)?'ms':'en'));}catch(e){}
 if(!T[lang])lang='en';
@@ -952,10 +955,10 @@ function onLogin(ev){
 }
 function logout(){var d=storedDev(),t=(session&&session.token)||(d&&d.t);lsSet(DEVKEY,null);
   if(API_URL&&t&&t!=='preview'){post({action:'logout',token:t}).catch(function(){});}
-  session=null;DASH.rows=null;DASH.sel={};showCrew();}
+  session=null;DASH.rows=null;DASH.sel={};dashCacheClear();showCrew();}
 
 /* ====== ADMIN DASHBOARD ====== */
-var DASH={rows:null,range:'365',con:'',rvCon:'',rvType:'',rvAge:'',sel:{},err:'',busy:false,rvN:40,cmt:'',txt:''};
+var DASH={rows:null,range:'all',con:'',rvCon:'',rvType:'',rvAge:'',sel:{},err:'',busy:false,rvN:40,cmt:'',txt:''};
 var TYPE_KEYS=['near','ua','uc','pos','obs','inc'];
 var TYPE_COL={near:'#231f20',ua:'#ffc600',uc:'#aaaaaa',pos:'#44a276',obs:'#dcdcdc',inc:'#6e6b6c'};
 function typeKey(v){v=String(v||'');
@@ -983,13 +986,20 @@ function toObjs(head,rows){
   });
   return out;
 }
+/* Fast open: the last data is kept on this device and drawn at once, then refreshed from the server in the background. */
+var DCK='uauc_dash_cache_v1';
+function dashCacheGet(){try{var c=JSON.parse(lsGet(DCK)||'null');return(c&&c.h&&c.r)?c:null;}catch(e){return null;}}
+function dashCacheSet(h,r){try{lsSet(DCK,JSON.stringify({h:h,r:r,t:Date.now()}));}catch(e){}}
+function dashCacheClear(){try{lsSet(DCK,null);}catch(e){}}
 function loadDash(){
-  DASH.err='';DASH.busy=true;renderDash();
+  DASH.err='';DASH.busy=true;
+  if(!DASH.rows){var cc=dashCacheGet();if(cc){try{DASH.rows=toObjs(cc.h,cc.r);DASH.cachedAt=cc.t;}catch(e){DASH.rows=null;}}}
+  renderDash();
   if(!API_URL||(session&&session.token==='preview')){DASH.rows=demoRows();DASH.busy=false;renderDash();return;}
   post({action:'getData',token:session.token,slim:true}).then(function(r){
     DASH.busy=false;
-    if(r&&r.ok){DASH.rows=toObjs(r.headers,r.rows);}
-    else{DASH.err=(r&&r.error==='unauthorized')?tr('dExpired'):tr('dErr');if(r&&r.error==='unauthorized'){session=null;lsSet(DEVKEY,null);}}
+    if(r&&r.ok){DASH.rows=toObjs(r.headers,r.rows);DASH.cachedAt=0;dashCacheSet(r.headers,r.rows);}
+    else{DASH.err=(r&&r.error==='unauthorized')?tr('dExpired'):tr('dErr');if(r&&r.error==='unauthorized'){session=null;lsSet(DEVKEY,null);dashCacheClear();DASH.rows=null;}}
     renderDash();
   }).catch(function(){DASH.busy=false;DASH.err=tr('net');renderDash();});
 }
@@ -1075,6 +1085,15 @@ function renderDash(){
   var kp=el('div','kpis');
   [['dTotal',tot,''],['ty_ua',cnt('ua'),''],['ty_uc',cnt('uc'),''],['ty_near',cnt('near'),''],['ty_pos',cnt('pos'),''],['dOpen',open,open?'warn':'good'],['dClosedPct',pct(closed+esc,tot)+'%',pct(closed+esc,tot)>=95?'good':'warn']].forEach(function(x){
     var k=el('div','kpi '+x[2]);k.appendChild(el('b','',typeof x[1]==='number'?fmt(x[1]):x[1]));k.appendChild(el('span','',tr(x[0])));kp.appendChild(k);});
+  /* Project to date: every report since the start (all years), whatever the period chip says. The contractor choice still applies. */
+  var ptdRows=all.filter(function(r){return !DASH.con||r.con===DASH.con;}),yr={};
+  ptdRows.forEach(function(r){var y=r.d.getFullYear();yr[y]=yr[y]||{t:0,a:0};yr[y].t++;if(r.tk==='ua'||r.tk==='uc')yr[y].a++;});
+  var ptdA=ptdRows.filter(function(r){return r.tk==='ua'||r.tk==='uc';}).length,pb=el('div','kpis');
+  var pk=function(v,l,c){var k=el('div','kpi '+(c||''));k.appendChild(el('b','',fmt(v)));k.appendChild(el('span','',l));pb.appendChild(k);};
+  pk(ptdRows.length,tr('dPtd'),'good');pk(ptdA,tr('dPtdUAUC'));
+  Object.keys(yr).sort().forEach(function(y){pk(yr[y].t,y+' · UA/UC '+fmt(yr[y].a));});
+  box.appendChild(pb);
+  if(DASH.cachedAt){box.appendChild(el('p','dmsg',tr('dUpdating')));}
   box.appendChild(kp);
   var g=el('div','dgrid');box.appendChild(g);
 
