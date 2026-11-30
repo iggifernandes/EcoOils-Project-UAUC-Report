@@ -411,6 +411,21 @@ header.eh .eh-l button.on,header.eh .eh-l button.active,header.eh .eh-l button[a
     <div class="err" id="lgErr"></div>
     <button class="btn" id="lgGo" type="submit" data-t="login">Log in</button>
     <button class="btn ghost" id="lgX" type="button" data-t="cancel">Cancel</button>
+    <button class="btn ghost" id="lgForgot" type="button" data-t="fgBtn">Forgot PIN</button>
+  </form>
+  <form class="card hidden" id="rf" autocomplete="off">
+    <h2 data-t="fgTitle">Reset PIN</h2>
+    <p class="sub" style="margin-bottom:0" data-t="fgSub">We email a 6-digit code to the admin address. Enter it here with a new 6-digit PIN.</p>
+    <button class="btn" id="rfSend" type="button" data-t="fgSend">Email me a code</button>
+    <label for="rfCode" data-t="fgCode">Code from the email</label>
+    <input id="rfCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <label for="rfPin" data-t="fgNew">New PIN (6 digits)</label>
+    <input id="rfPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+    <label for="rfPin2" data-t="fgNew2">Repeat the new PIN</label>
+    <input id="rfPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+    <div class="err" id="rfMsg"></div>
+    <button class="btn" id="rfGo" type="submit" data-t="fgSet">Set PIN</button>
+    <button class="btn ghost" id="rfBack" type="button" data-t="fgBack">Back to login</button>
   </form>
 </div>
 
@@ -418,7 +433,7 @@ header.eh .eh-l button.on,header.eh .eh-l button.active,header.eh .eh-l button[a
 (function(){
 'use strict';
 /* ====== CONFIG ====== */
-var VERSION='v1.25';
+var VERSION='v1.26';
 // Paste your Apps Script Web App URL here after deploying Code.gs. Leave empty for preview mode.
 // Photos backend (separate Apps Script). Leave PHOTO_API empty to switch the photo feature off.
 var PHOTO_API='';
@@ -482,6 +497,9 @@ T.ms={"tagline": "Komitmen untuk saling menjaga", "title": "Laporan UA/UC", "sub
 Object.assign(T.en,{dPtd:'Project to date (all reports)',dPtdUAUC:'Project to date UA + UC',dUpdating:'Showing saved data, updating…',dChAll:'All reports',dChUA:'UA + UC only',dChTot:'Total in this chart:',dMon:'Month',dChRep:'Reports',dYTD:'YTD (this year so far)',dPTD:'PTD (project to date)'});
 Object.assign(T.id,{dPtd:'Sampai saat ini (semua laporan)',dPtdUAUC:'Sampai saat ini UA + UC',dUpdating:'Menampilkan data tersimpan, memperbarui…',dChAll:'Semua laporan',dChUA:'Hanya UA + UC',dChTot:'Total pada grafik ini:',dMon:'Bulan',dChRep:'Laporan',dYTD:'YTD (tahun berjalan)',dPTD:'PTD (sampai saat ini)'});
 Object.assign(T.ms,{dPtd:'Setakat kini (semua laporan)',dPtdUAUC:'Setakat kini UA + UC',dUpdating:'Memaparkan data tersimpan, mengemas kini…',dChAll:'Semua laporan',dChUA:'UA + UC sahaja',dChTot:'Jumlah dalam carta ini:',dMon:'Bulan',dChRep:'Laporan',dYTD:'YTD (tahun semasa)',dPTD:'PTD (setakat kini)'});
+Object.assign(T.en,{fgBtn:'Forgot PIN',fgTitle:'Reset PIN',fgSub:'We email a 6-digit code to the admin address. Enter it here with a new 6-digit PIN.',fgSend:'Email me a code',fgCode:'Code from the email',fgNew:'New PIN (6 digits)',fgNew2:'Repeat the new PIN',fgSet:'Set PIN',fgBack:'Back to login',fgSent:'If an admin address is set up, a code was sent. It works for 15 minutes.',fgBadCode:'The code is wrong or has expired.',fgFmt:'The PIN must be exactly 6 digits.',fgMatch:'The two PINs are not the same.',fgDone:'New PIN saved. Log in with it.'});
+Object.assign(T.id,{fgBtn:'Lupa PIN',fgTitle:'Atur ulang PIN',fgSub:'Kode 6 digit dikirim ke email admin. Masukkan di sini dengan PIN baru 6 digit.',fgSend:'Kirim kode ke email',fgCode:'Kode dari email',fgNew:'PIN baru (6 digit)',fgNew2:'Ulangi PIN baru',fgSet:'Simpan PIN',fgBack:'Kembali ke login',fgSent:'Jika alamat admin sudah diatur, kode telah dikirim. Berlaku 15 menit.',fgBadCode:'Kode salah atau sudah kedaluwarsa.',fgFmt:'PIN harus tepat 6 digit.',fgMatch:'Kedua PIN tidak sama.',fgDone:'PIN baru tersimpan. Masuk dengan PIN itu.'});
+Object.assign(T.ms,{fgBtn:'Lupa PIN',fgTitle:'Set semula PIN',fgSub:'Kod 6 digit dihantar ke emel admin. Masukkan di sini dengan PIN baharu 6 digit.',fgSend:'Hantar kod ke emel',fgCode:'Kod daripada emel',fgNew:'PIN baharu (6 digit)',fgNew2:'Ulang PIN baharu',fgSet:'Simpan PIN',fgBack:'Kembali ke log masuk',fgSent:'Jika alamat admin telah ditetapkan, kod telah dihantar. Sah selama 15 minit.',fgBadCode:'Kod salah atau telah tamat tempoh.',fgFmt:'PIN mesti tepat 6 digit.',fgMatch:'Kedua-dua PIN tidak sama.',fgDone:'PIN baharu disimpan. Log masuk dengan PIN itu.'});
 var lang='en';
 try{var nl=String(navigator.language||'');lang=localStorage.getItem('uauc_lang')||(/^id/i.test(nl)?'id':(/^ms/i.test(nl)?'ms':'en'));}catch(e){}
 if(!T[lang])lang='en';
@@ -913,7 +931,7 @@ function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
 function storedDev(){try{var d=JSON.parse(lsGet(DEVKEY)||'null');return(d&&d.t)?d:null;}catch(e){return null;}}
 function showLoginForm(){
-  $('lgErr').textContent='';$('pin').value='';$('loginModal').classList.remove('hidden');
+  $('lgErr').textContent='';$('pin').value='';rfShow(false);$('loginModal').classList.remove('hidden');
   $('pin').focus();
 }
 function openLogin(){
@@ -1304,6 +1322,29 @@ window.addEventListener('hashchange',function(){if(location.hash==='#admin')open
 $('f').addEventListener('submit',onSubmit);
 $('location').addEventListener('change',function(){var o=$('location').value==='__other';$('locationOther').classList.toggle('hidden',!o);if(o)$('locationOther').focus();});
 $('lf').addEventListener('submit',onLogin);
+/* Forgot PIN */
+function rfShow(on){$('lf').classList.toggle('hidden',on);$('rf').classList.toggle('hidden',!on);$('rfMsg').textContent='';$('rfMsg').style.color='';if(on)$('rfCode').focus();else $('pin').focus();}
+$('lgForgot').addEventListener('click',function(){rfShow(true);});
+$('rfBack').addEventListener('click',function(){rfShow(false);});
+$('rfSend').addEventListener('click',function(){
+  var m=$('rfMsg');m.style.color='';m.textContent='';
+  if(!API_URL){m.textContent=tr('net');return;}
+  $('rfSend').disabled=true;
+  post({action:'requestReset'}).then(function(r){$('rfSend').disabled=false;if(r&&r.ok){m.style.color='#44a276';m.textContent=tr('fgSent');}else m.textContent=tr('net');}).catch(function(){$('rfSend').disabled=false;m.textContent=tr('net');});
+});
+$('rf').addEventListener('submit',function(ev){
+  ev.preventDefault();var m=$('rfMsg');m.style.color='';m.textContent='';
+  var code=$('rfCode').value.trim(),p1=$('rfPin').value,p2=$('rfPin2').value;
+  if(!/^\d{6}$/.test(code)){m.textContent=tr('fgBadCode');return;}
+  if(!/^\d{6}$/.test(p1)){m.textContent=tr('fgFmt');return;}
+  if(p1!==p2){m.textContent=tr('fgMatch');return;}
+  $('rfGo').disabled=true;
+  post({action:'setPin',code:code,pin:p1}).then(function(r){
+    $('rfGo').disabled=false;
+    if(r&&r.ok){$('rfCode').value='';$('rfPin').value='';$('rfPin2').value='';rfShow(false);$('lgErr').style.color='#44a276';$('lgErr').textContent=tr('fgDone');setTimeout(function(){$('lgErr').style.color='';},8000);}
+    else m.textContent=(r&&r.locked)?tr('locked'):(r&&r.error==='pin_format')?tr('fgFmt'):tr('fgBadCode');
+  }).catch(function(){$('rfGo').disabled=false;m.textContent=tr('net');});
+});
 $('risk').addEventListener('change',function(){riskAuto=false;$('riskHint').classList.add('hidden');});
 $('inX').addEventListener('click',closeInfo);
 $('infoModal').addEventListener('click',function(e){if(e.target===$('infoModal'))closeInfo();});
